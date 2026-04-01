@@ -33,8 +33,14 @@
         <label>担当者</label>
         <select name="user_id">
             <option value="">選択してください</option>
+            <option value="{{ auth()->id() }}"
+                {{ old('user_id') == auth()->id() ? 'selected' : '' }}>
+                自分
+            </option>
+
             @foreach ($users as $user)
-                <option value="{{ $user->id}}">
+                <option value="{{ $user->id}}"
+                    {{ old('user_id') == $user->id ? 'selected' : '' }}>
                     {{ $user->name }}
                 </option>
             @endforeach
@@ -54,10 +60,12 @@
         @endif
         <label>ステータス</label>
         <select name="task_status">
-            <option value="">選択してください</option>
-            <option value="1">未着手</option>
-            <option value="2">進行中</option>
-            <option value="3">完了</option>
+           @foreach (config('task.status') as $status)
+                <option value="{{ $status }}"
+                    {{ old('task_status') == $status ? 'selected' : '' }}>
+                    {{ $status }}
+                </option>
+            @endforeach
         </select>
     </div>
 

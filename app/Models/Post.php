@@ -12,13 +12,6 @@ class Post extends Model
 {
     use HasFactory;
 
-    const STATUS = [
-    1 => '未着手',
-    2 => '進行中',
-    3 => '保留',
-    4 => '完了',
-];
-
     protected $fillable = ['title', 'comment', 'task_status', 'user_id'];
 
     public function user()

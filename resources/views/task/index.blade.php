@@ -40,7 +40,7 @@
 
     <select name="task_status">
         <option value="">ステータス</option>
-        @foreach (\App\Models\Post::STATUS as $key => $value)
+        @foreach (config('task.status') as $key => $value)
             <option value="{{ $key }}"
                 {{ request('task_status') == $key ? 'selected' : '' }}>
                 {{ $value }}
@@ -92,7 +92,7 @@
         <td>{{ $post->id }}</td>
         <td>{{ $post->title }}</td>
         <td>{{ $post->user?->name }}</td>
-        <td>{{ \App\Models\Post::STATUS[$post->task_status] }}</td>
+        <td>{{ config('task.status')[$post->task_status] }}</td>
 
         <td>
             <a href="{{ route('posts.edit', $post->id) }}">編集</a>
@@ -116,15 +116,5 @@
         <button type="button" onclick="closeModal()">キャンセル</button>
     </form>
 </div>
-
-<script>
-function openModal(id) {
-    document.getElementById('modal').style.display = 'block';
-    document.getElementById('deleteForm').action = '/posts/' + id;
-}
-
-function closeModal() {
-    document.getElementById('modal').style.display = 'none';
-}
-</script>
+@vite('resources/js/task.js')
 @endsection

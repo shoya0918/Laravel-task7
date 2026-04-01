@@ -42,6 +42,11 @@
             <input type="text" name="name"
                    value="{{ old('name', $user->name) }}"
                    style="width:100%; padding:10px;">
+                   @error('name')
+                   <div style="color:red;" margin-top:5px;>
+                    {{ $message }}
+                   </div>
+                   @enderror
         </div>
 
         <div style="margin-bottom:20px;">
@@ -49,6 +54,11 @@
             <input type="email" name="email"
                    value="{{ old('email', $user->email) }}"
                    style="width:100%; padding:10px;">
+                   @error('email')
+                   <div style="color:red;" margin-top:5px;>
+                    {{ $message }}
+                   </div>
+                   @enderror
         </div>
 
         <div style="text-align:right;">

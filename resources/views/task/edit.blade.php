@@ -13,7 +13,7 @@
         </a>
     </div>
 
-    <form method="POST" action="{{ route('tasks.update', $task->id) }}">
+    <form method="POST" action="{{ route('posts.update', $task->id) }}">
         @csrf
         @method('PUT')
 
@@ -45,10 +45,11 @@
 
             <div>
                 <label>ステータス</label><br>
-                <select name="status" style="width:80%;">
-                    @foreach (['未着手', '着手中', '保留', '完了'] as $status)
+                <select name="task_status" style="width:80%;">
+                    @foreach 
+                        (config('task.status') as $status)
                         <option value="{{ $status }}"
-                            {{ old('status', $task->status) == $status ? 'selected' : '' }}>
+                            {{ old('task_status', $task->task_status) == $status ? 'selected' : '' }}>
                             {{ $status }}
                         </option>
                     @endforeach

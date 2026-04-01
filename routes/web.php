@@ -16,7 +16,6 @@ Route::get('/dashboard', function () {
 
 Route::middleware('auth')->group(function () {
     Route::resource('posts', PostController::class);
-    Route::resource('tasks', TaskController::class);
 
     Route::get('user/edit',[UserController::class, 'edit'])->name('user.edit');
     Route::put('user/update',[UserController::class, 'update'])->name('user.update');
