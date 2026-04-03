@@ -4,11 +4,10 @@
 
 @section('title', 'タスク編集')
 
-<div style="max-width:600px; margin:0 auto; padding-top:50px;">
+<div class="container">
 
     <div style="margin-bottom:20px;">
-        <a href="{{ route('posts.index') }}"
-           style="background:#f5c400; padding:10px 20px; border-radius:20px; text-decoration:none;">
+        <a href="{{ route('posts.index') }}" class="back-button">
             戻る
         </a>
     </div>
@@ -17,16 +16,16 @@
         @csrf
         @method('PUT')
 
-        <div style="display:flex; flex-direction:column; gap:20px;">
+        <div class="form-group">
 
             <div>
                 <label>タスク名</label><br>
-                <input type="text" name="title" value="{{ old('title', $task->title) }}" style="width:80%;">
+                <input type="text" name="title" value="{{ old('title', $task->title) }}" class="input">>
             </div>
 
             <div>
                 <label>担当者</label><br>
-                <select name="user_id" style="width:80%;">
+                <select name="user_id" class="input">
                     
                     <option value="{{ auth()->id() }}"
                         {{ old('user_id', $task->user_id) == auth()->id() ? 'selected' : '' }}>
@@ -45,11 +44,11 @@
 
             <div>
                 <label>ステータス</label><br>
-                <select name="task_status" style="width:80%;">
+                <select name="task_status" class="input">
                     @foreach 
-                        (config('task.status') as $status)
-                        <option value="{{ $status }}"
-                            {{ old('task_status', $task->task_status) == $status ? 'selected' : '' }}>
+                        (config('task.status') as $key => $status)
+                        <option value="{{ $key }}"
+                            {{ old('task_status', $task->task_status) == $key ? 'selected' : '' }}>
                             {{ $status }}
                         </option>
                     @endforeach
@@ -58,11 +57,11 @@
 
             <div>
                 <label>備考</label><br>
-                <textarea name="comment" style="width:80%; height:120px;">{{ old('comment', $task->comment) }}</textarea>
+                <textarea name="comment" class="textarea">{{ old('comment', $task->comment) }}</textarea>
             </div>
 
-            <div style="text-align:right;">
-                <button style="background:blue; color:white; padding:10px 30px; border-radius:20px;">
+            <div class="button-area">
+                <button type="submit" class="submit-button">
                     更新
                 </button>
             </div>

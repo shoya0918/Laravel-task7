@@ -7,7 +7,7 @@
 
 
 <form method="GET" action="{{ route('posts.index') }}">
-<div style="display:flex; align-items:center; gap:20px;">
+<div class="flex-box">
 
     @if (auth()->user()->profile_img)
         <img src="{{ asset('storage/' . auth()->user()->profile_img) }}" width="100">
@@ -52,7 +52,7 @@
 
 </form>
 
-<table border="1" style="width:100%; margin-top:20px;">
+<table class="table">
     <tr>
         <th>
             <a href="{{ route('posts.index', array_merge(request()->all(), [
@@ -99,13 +99,13 @@
         </td>
             <td>
 
-                <botton onclick="openModal({{ $post->id }})">削除</botton>
+                <button onclick="openModal({{ $post->id }})">削除</button>
             </td>
     </tr>
     @endforeach
 </table>
 
-<div id="modal" style="display:none; position:fixed; top:40%; left:40%; background:white; padding:20px; border:1px solid #000;">
+<div id="modal" class="modal">
     <p>削除します。よろしいですか？</p>
 
     <form id="deleteForm" method="POST">

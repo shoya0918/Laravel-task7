@@ -60,9 +60,9 @@
         @endif
         <label>ステータス</label>
         <select name="task_status">
-           @foreach (config('task.status') as $status)
-                <option value="{{ $status }}"
-                    {{ old('task_status') == $status ? 'selected' : '' }}>
+           @foreach (config('task.status') as $key => $status)
+                <option value="{{ $key }}"
+                    {{ old('task_status') == $key ? 'selected' : '' }}>
                     {{ $status }}
                 </option>
             @endforeach
