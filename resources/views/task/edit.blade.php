@@ -45,8 +45,7 @@
             <div>
                 <label>ステータス</label><br>
                 <select name="task_status" class="input">
-                    @foreach 
-                        (config('task.status') as $key => $status)
+                    @foreach (config('task.status') as $key => $status)
                         <option value="{{ $key }}"
                             {{ old('task_status', $task->task_status) == $key ? 'selected' : '' }}>
                             {{ $status }}

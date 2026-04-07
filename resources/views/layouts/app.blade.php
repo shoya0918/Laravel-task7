@@ -13,7 +13,7 @@
 
     <header class="header">
 
-        <h1 style="color:white;">
+        <h1 class="header-title">
             @yield('title')
         </h1>
 
