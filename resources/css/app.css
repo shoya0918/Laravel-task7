@@ -1,3 +1,72 @@
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
+.modal {.modal {
+    display: none;
+    position: fixed;
+    top: 40%;
+    left: 40%;
+    background: white;
+    padding: 20px;
+    border: 1px solid #000;
+}}
+.flex-box {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+}
+.table {
+    width: 100%;
+    margin-top: 20px;
+    border:1px solid #000;
+}
+.container {
+    max-width: 600px;
+    margin: 0 auto;
+    padding-top: 20px;
+}
+.input {
+    width:80%;
+}
+.back-button {
+    background: #f5c400;
+    padding: 10px 20px;
+    border-radius: 20px;
+    text-decoration: none;
+}
+.form-group {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+.input {
+    width: 80%;
+}
+.textarea {
+    width: 80%;
+    height: 120px;
+}
+.button-area {
+    text-align: right;
+}
+.submit-button {
+    background: blue;
+    color: white;
+    padding: 10px 30px;
+    border-radius: 20px;
+}
+.header {
+    background: #6aaeb5;
+    padding: 20px;
+    display: flex;
+    justify-content: space-between;
+}
+.header-title {
+    color: white;
+}
+.nav a {
+    margin-right: 10px;
+}
+.logout-form {
+    display: inline;
+}
